@@ -1,11 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chat App - Js Project | TechGuy 360</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseChat — Real-Time Messaging</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Main App Container -->
+  <div class="app-shell">
+    <!-- Left Sidebar: Contacts & Search -->
+    <aside id="sidebar" class="sidebar">
+      <header class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">💬</div>
+          <div>
+            <h1>PulseChat</h1>
+            <span class="subtitle">Real-Time Messaging</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            id="network-toggle"
+            class="pill-btn status-pill online"
+            title="Toggle simulated network connection"
+            aria-label="Toggle simulated network connection"
+          >
+            <span class="dot"></span>
+            <span id="network-label">Online</span>
+          </button>
+
+          <button
+            id="theme-toggle"
+            class="pill-btn icon-pill-btn"
+            title="Switch Light / Dark Mode"
+            aria-label="Toggle theme"
+          >
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Search Box (50px border-radius) -->
+      <div class="search-wrapper">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search contacts or messages..."
+            autocomplete="off"
+          />
+          <button
+            id="clear-search"
+            class="pill-btn clear-btn hidden"
+            aria-label="Clear search"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs (50px border-radius) -->
+      <div class="filter-tabs" role="tablist">
+        <button class="pill-btn filter-btn active" data-filter="all">All</button>
+        <button class="pill-btn filter-btn" data-filter="unread">Unread</button>
+        <button class="pill-btn filter-btn" data-filter="online">Online</button>
+      </div>
+
+      <!-- Contacts List -->
+      <div id="contact-list" class="contact-list" role="list"></div>
+    </aside>
+
+    <!-- Right Panel: Active Chat Window -->
+    <main id="chat-area" class="chat-area">
+      <!-- Connection Banner (Shown on Offline / Reconnecting) -->
+      <div id="connection-banner" class="connection-banner hidden" role="alert">
+        <span id="connection-banner-text">⚠️ Connection lost. Messages may fail to send.</span>
+        <button id="reconnect-btn" class="pill-btn retry-banner-btn">Reconnect</button>
+      </div>
+
+      <!-- Chat Header -->
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <button
+            id="mobile-back-btn"
+            class="pill-btn mobile-back-btn"
+            aria-label="Back to contacts"
+          >
+            ← Back
+          </button>
+
+          <div class="avatar-wrap">
+            <div id="active-avatar" class="avatar">A</div>
+            <span id="active-status-dot" class="status-indicator online"></span>
+          </div>
+
+          <div class="chat-user-meta">
+            <h2 id="active-name">Aarav Sharma</h2>
+            <p id="active-status-text" class="status-text">Online</p>
+          </div>
+        </div>
+
+        <div class="chat-header-right">
+          <button
+            id="simulate-incoming-btn"
+            class="pill-btn secondary-btn"
+            title="Simulate an incoming message from another contact"
+          >
+            🔔 Simulate Ping
+          </button>
+          <button
+            id="clear-chat-btn"
+            class="pill-btn danger-outline-btn"
+            title="Clear current conversation"
+          >
+            🗑️ Clear
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Container -->
+      <section id="messages-container" class="messages-container" aria-live="polite"></section>
+
+      <!-- Typing Indicator Bar -->
+      <div id="typing-bar" class="typing-bar hidden">
+        <div class="typing-bubble">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </div>
+        <span id="typing-text">typing...</span>
+      </div>
+
+      <!-- Attachment Preview Bar -->
+      <div id="attachment-preview" class="attachment-preview hidden">
+        <div class="attachment-info">
+          <span id="attachment-icon">📎</span>
+          <span id="attachment-name">file.png</span>
+        </div>
+        <button id="remove-attachment-btn" class="pill-btn clear-btn" aria-label="Remove attachment">
+          ✕
+        </button>
+      </div>
+
+      <!-- Emoji Picker Popover -->
+      <div id="emoji-picker" class="emoji-picker hidden" role="dialog" aria-label="Emoji picker">
+        <button type="button" class="pill-btn emoji-item">😀</button>
+        <button type="button" class="pill-btn emoji-item">😂</button>
+        <button type="button" class="pill-btn emoji-item">😍</button>
+        <button type="button" class="pill-btn emoji-item">🙏</button>
+        <button type="button" class="pill-btn emoji-item">🔥</button>
+        <button type="button" class="pill-btn emoji-item">👍</button>
+        <button type="button" class="pill-btn emoji-item">🎉</button>
+        <button type="button" class="pill-btn emoji-item">❤️</button>
+        <button type="button" class="pill-btn emoji-item">😎</button>
+        <button type="button" class="pill-btn emoji-item">🤝</button>
+        <button type="button" class="pill-btn emoji-item">🚀</button>
+        <button type="button" class="pill-btn emoji-item">✨</button>
+      </div>
+
+      <!-- Message Composer Footer -->
+      <footer class="chat-composer">
+        <input
+          type="file"
+          id="file-input"
+          class="hidden"
+          accept="image/*,.pdf,.doc,.docx,.txt,.zip"
+        />
+
+        <button
+          type="button"
+          id="emoji-toggle-btn"
+          class="pill-btn icon-pill-btn"
+          title="Insert emoji"
+          aria-label="Insert emoji"
+        >
+          😊
+        </button>
+
+        <button
+          type="button"
+          id="attach-btn"
+          class="pill-btn icon-pill-btn"
+          title="Attach image or file"
+          aria-label="Attach image or file"
+        >
+          📎
+        </button>
+
+        <form id="message-form" class="message-form">
+          <input
+            type="text"
+            id="message-input"
+            placeholder="Type a message..."
+            autocomplete="off"
+          />
+          <button type="submit" id="send-btn" class="pill-btn send-btn">
+            Send ➤
+          </button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="image-modal" class="image-modal hidden" role="dialog" aria-modal="true">
+    <div class="image-modal-content">
+      <button id="close-modal-btn" class="pill-btn close-modal-btn">✕ Close</button>
+      <img id="modal-img" src="" alt="Shared preview" />
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
