@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Validator - Js Project | TechGuy 360</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <section class="validator-card" aria-labelledby="app-title">
+      <header class="card-header">
+        <div class="logo-badge">
+          <i class="fa-solid fa-envelope-circle-check"></i>
+        </div>
+        <h1 id="app-title">Smart Email Validator</h1>
+        <p class="subtitle">Instant syntax, domain, and formatting diagnostics</p>
+      </header>
+
+      <form id="email-form" novalidate>
+        <div class="input-group" id="input-wrapper">
+          <label for="email-input" class="sr-only">Email Address</label>
+          <span class="input-icon left-icon">
+            <i class="fa-regular fa-at"></i>
+          </span>
+          <input type="email" id="email-input" name="email" placeholder="name@company.com" autocomplete="off" spellcheck="false" aria-describedby="feedback-message" required/>
+          <button type="button"
+            id="clear-btn" class="icon-btn clear-btn hidden" title="Clear input" aria-label="Clear input">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <span class="input-icon status-icon" id="status-icon" aria-hidden="true"></span>
+        </div>
+
+        <!-- Live Feedback Banner -->
+        <div id="feedback-box" class="feedback-box" role="alert" aria-live="polite">
+          <i id="feedback-icon" class="fa-solid fa-circle-info"></i>
+          <span id="feedback-message">Start typing an email address to validate its syntax.</span>
+        </div>
+
+        <!-- Detailed Rule Checklist -->
+        <div class="rules-panel">
+          <h2 class="rules-title">Syntax Breakdown</h2>
+          <ul class="rules-list">
+            <li id="rule-spaces" class="rule-item">
+              <i class="fa-regular fa-circle"></i>
+              <span>No whitespace characters</span>
+            </li>
+            <li id="rule-at" class="rule-item">
+              <i class="fa-regular fa-circle"></i>
+              <span>Contains a single <code>@</code> separator</span>
+            </li>
+            <li id="rule-local" class="rule-item">
+              <i class="fa-regular fa-circle"></i>
+              <span>Valid recipient username before <code>@</code></span>
+            </li>
+            <li id="rule-domain" class="rule-item">
+              <i class="fa-regular fa-circle"></i>
+              <span>Valid domain & top-level extension (e.g., <code>.com</code>)</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button type="submit" id="validate-btn" class="btn btn-primary">
+            <i class="fa-solid fa-magnifying-glass-check"></i>
+            <span>Verify Email</span>
+          </button>
+
+          <button type="button" id="copy-btn" class="btn btn-secondary" disabled>
+            <i class="fa-regular fa-copy"></i>
+            <span id="copy-text">Copy Valid Email</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
