@@ -1,11 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic Tac Toe Game - Js Project | TechGuy 360</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe — Js Project | TechGuy 360</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+
+  <div class="game-wrapper">
+    <!-- Top Header -->
+    <header class="game-header">
+      <div class="logo">
+        <i class="fa-solid fa-gamepad"></i>
+        <h1>TIC <span>TAC</span> TOE</h1>
+      </div>
+    </header>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card player-x active" id="card-x">
+        <div class="player-label">
+          <i class="fa-solid fa-xmark"></i>
+          <span>PLAYER X</span>
+        </div>
+        <div class="score-value" id="score-x">0</div>
+      </div>
+
+      <div class="score-card ties">
+        <div class="player-label">
+          <i class="fa-solid fa-handshake"></i>
+          <span>DRAWS</span>
+        </div>
+        <div class="score-value" id="score-ties">0</div>
+      </div>
+
+      <div class="score-card player-o" id="card-o">
+        <div class="player-label">
+          <i class="fa-regular fa-circle"></i>
+          <span>PLAYER O</span>
+        </div>
+        <div class="score-value" id="score-o">0</div>
+      </div>
+    </section>
+
+    <!-- Game Status Banner -->
+    <div class="status-banner" id="status-banner" role="status" aria-live="polite">
+      <i class="fa-solid fa-xmark turn-icon" id="status-icon"></i>
+      <span id="status-text">Player X's Turn</span>
+    </div>
+
+    <!-- 3x3 Interactive Board -->
+    <main class="board" id="board" role="grid" aria-label="Tic Tac Toe Board">
+      <button class="cell" data-index="0" aria-label="Cell 1"></button>
+      <button class="cell" data-index="1" aria-label="Cell 2"></button>
+      <button class="cell" data-index="2" aria-label="Cell 3"></button>
+      <button class="cell" data-index="3" aria-label="Cell 4"></button>
+      <button class="cell" data-index="4" aria-label="Cell 5"></button>
+      <button class="cell" data-index="5" aria-label="Cell 6"></button>
+      <button class="cell" data-index="6" aria-label="Cell 7"></button>
+      <button class="cell" data-index="7" aria-label="Cell 8"></button>
+      <button class="cell" data-index="8" aria-label="Cell 9"></button>
+    </main>
+
+    <!-- Control Buttons -->
+    <footer class="controls">
+      <button id="restart-btn" class="btn btn-primary">
+        <i class="fa-solid fa-rotate-right"></i> Next Round
+      </button>
+      <button id="new-game-btn" class="btn btn-secondary">
+        <i class="fa-solid fa-trash-can"></i> Reset Scores
+      </button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

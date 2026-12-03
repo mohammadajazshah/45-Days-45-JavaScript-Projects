@@ -1,0 +1,264 @@
+:root {
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --bg-cell: #273549;
+  --bg-cell-hover: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+
+  /* Player & Accent Colors */
+  --color-x: #8b5cf6;         /* Electric Violet */
+  --color-x-glow: rgba(139, 92, 246, 0.25);
+  --color-o: #f43f5e;         /* Coral Rose */
+  --color-o-glow: rgba(244, 63, 94, 0.25);
+  --color-win: #ffa200;       /* Amber Gold */
+  --color-win-bg: rgba(245, 158, 11, 0.18);
+
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Base & Layout --- */
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+}
+
+body{
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem;
+}
+.game-wrapper{
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.15rem 1.35rem;
+  width: 100%;
+  max-width: 400px; /* Exact 400px width */
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;             /* Elements ke beech ka gap kam */
+}
+
+/* --- Header --- */
+.game-header{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.logo{
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.logo i{
+  font-size: 1.25rem;
+  color: var(--color-x);
+}
+.logo h1{
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.logo h1 span{
+  color: var(--color-o);
+}
+
+/* --- Scoreboard --- */
+.scoreboard{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+.score-card{
+  background: var(--bg-cell);
+  border: 2px solid transparent;
+  padding: 0.55rem 0.4rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: var(--transition);
+}
+.player-label{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  margin-bottom: 0.3rem;
+}
+.player-x .player-label i{
+  color: var(--color-x);
+  font-size: 0.9rem;
+}
+.player-o .player-label i{
+  color: var(--color-o);
+  font-size: 0.8rem;
+}
+.score-value{
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* --- Active Player Highlight --- */
+.score-card.player-x.active{
+  border-color: var(--color-x);
+  box-shadow: 0 0 15px var(--color-x-glow);
+}
+.score-card.player-o.active{
+  border-color: var(--color-o);
+  box-shadow: 0 0 15px var(--color-o-glow);
+}
+
+/* --- Status Banner --- */
+.status-banner{
+  background: var(--bg-cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+.status-banner.win-state{
+  background: var(--color-win-bg);
+  border-color: var(--color-win);
+  color: var(--color-win);
+}
+.status-banner .x-color{
+  color: var(--color-x);
+}
+.status-banner .o-color{
+  color: var(--color-o);
+}
+
+/* --- 3x3 Game Board --- */
+.board{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+.cell{
+  aspect-ratio: 1 / 1;
+  max-height: 92px; /* Board ki height control karne ke liye */
+  width: 100%;
+  background-color: var(--bg-cell);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.35rem;
+  transition: var(--transition);
+}
+.cell:hover:not(.taken):not(.game-over){
+  background-color: var(--bg-cell-hover);
+  transform: translateY(-3px);
+}
+.cell.taken,
+.cell.game-over{
+  cursor: not-allowed;
+}
+
+/* --- Marks & Pop Animation --- */
+.cell i{
+  animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.cell.x-mark i{
+  color: var(--color-x);
+}
+
+.cell.o-mark i{
+  color: var(--color-o);
+}
+
+/* --- Winning Cells Highlight --- */
+.cell.winner{
+  background-color: var(--color-win-bg);
+  border-color: var(--color-win);
+  transform: scale(1.04);
+}
+.cell.winner i{
+  color: var(--color-win);
+}
+
+@keyframes popIn{
+  0%{
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  100%{
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- Controls Footer --- */
+.controls{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.btn{
+    padding: 0.7rem 0.85rem;
+    font-size: 0.9rem;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+.btn-primary{
+    background: linear-gradient(135deg, var(--color-x), #6d28d9);
+    color: #ffffff;
+}
+.btn-primary:hover{
+  opacity: 0.92;
+  transform: translateY(-2px);
+}
+.btn-secondary{
+  background: var(--bg-cell);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+.btn-secondary:hover{
+  background: var(--color-o);
+  color: #ffffff;
+  border-color: var(--color-o);
+  transform: translateY(-2px);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 400px){
+  .game-wrapper{
+    padding: 1.25rem;
+    gap: 1.1rem;
+  }
+  .cell{
+    font-size: 2.5rem;
+    border-radius: 12px;
+  }
+  .controls{
+    grid-template-columns: 1fr;
+  }
+}
