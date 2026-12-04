@@ -3,11 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
     <title>Markdown Editor - Js Project | TechGuy 360</title>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <!-- Top Application Header -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-brands fa-markdown"></i>
+            </div>
+            <div class="brand-text">
+                <h1>Markdown Studio</h1>
+                <span class="badge">Live Preview</span>
+            </div>
+        </div>
+
+        <!-- View Switcher Controls -->
+        <div class="view-controls" role="group" aria-label="View Mode">
+            <button class="view-btn" data-view="editor" title="Editor Only">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>Editor</span>
+            </button>
+            <button class="view-btn active" data-view="split" title="Split View">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Split</span>
+            </button>
+            <button class="view-btn" data-view="preview" title="Preview Only">
+                <i class="fa-solid fa-eye"></i>
+                <span>Preview</span>
+            </button>
+        </div>
+
+        <!-- Global Document Actions -->
+        <div class="header-actions">
+            <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="copy-btn" class="action-btn secondary" title="Copy Markdown to Clipboard">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy</span>
+            </button>
+            <button id="download-btn" class="action-btn primary" title="Download as .md file">
+                <i class="fa-solid fa-download"></i>
+                <span>Export .md</span>
+            </button>
+            <button id="clear-btn" class="icon-btn danger" title="Clear Editor Content" aria-label="Clear Content">
+                <i class="fa-solid fa-trash-can"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Markdown Formatting Toolbar -->
+    <nav class="formatting-toolbar" aria-label="Markdown Formatting">
+        <div class="toolbar-group">
+            <button class="tool-btn" data-action="h1" title="Heading 1"><i class="fa-solid fa-heading"></i><span>1</span></button>
+            <button class="tool-btn" data-action="h2" title="Heading 2"><i class="fa-solid fa-heading"></i><span>2</span></button>
+            <button class="tool-btn" data-action="h3" title="Heading 3"><i class="fa-solid fa-heading"></i><span>3</span></button>
+        </div>
+        <div class="toolbar-divider"></div>
+        <div class="toolbar-group">
+            <button class="tool-btn" data-action="bold" title="Bold (Ctrl+B)"><i class="fa-solid fa-bold"></i></button>
+            <button class="tool-btn" data-action="italic" title="Italic (Ctrl+I)"><i class="fa-solid fa-italic"></i></button>
+            <button class="tool-btn" data-action="strikethrough" title="Strikethrough"><i class="fa-solid fa-strikethrough"></i></button>
+        </div>
+        <div class="toolbar-divider"></div>
+        <div class="toolbar-group">
+            <button class="tool-btn" data-action="ul" title="Unordered List"><i class="fa-solid fa-list-ul"></i></button>
+            <button class="tool-btn" data-action="ol" title="Ordered List"><i class="fa-solid fa-list-ol"></i></button>
+            <button class="tool-btn" data-action="quote" title="Blockquote"><i class="fa-solid fa-quote-left"></i></button>
+        </div>
+        <div class="toolbar-divider"></div>
+        <div class="toolbar-group">
+            <button class="tool-btn" data-action="code" title="Inline Code"><i class="fa-solid fa-code"></i></button>
+            <button class="tool-btn" data-action="codeblock" title="Code Block"><i class="fa-solid fa-file-code"></i></button>
+            <button class="tool-btn" data-action="link" title="Insert Link"><i class="fa-solid fa-link"></i></button>
+            <button class="tool-btn" data-action="image" title="Insert Image"><i class="fa-regular fa-image"></i></button>
+            <button class="tool-btn" data-action="table" title="Insert Table"><i class="fa-solid fa-table"></i></button>
+            <button class="tool-btn" data-action="hr" title="Horizontal Divider"><i class="fa-solid fa-minus"></i></button>
+        </div>
+    </nav>
+
+    <!-- Main Workspace (Split Editor & Preview) -->
+    <main class="workspace view-split" id="workspace">
+        <!-- Editor Pane -->
+        <section class="pane editor-pane" aria-label="Markdown Editor">
+            <div class="pane-header">
+                <span class="pane-title"><i class="fa-solid fa-code"></i> MARKDOWN</span>
+                <span class="save-status" id="save-status">
+                    <i class="fa-solid fa-cloud-check"></i> Saved locally
+                </span>
+            </div>
+            <textarea 
+                id="markdown-input" 
+                spellcheck="false" 
+                placeholder="Start writing your Markdown here..."
+                aria-label="Markdown input area"
+            ></textarea>
+        </section>
+
+        <!-- Preview Pane -->
+        <section class="pane preview-pane" aria-label="HTML Preview">
+            <div class="pane-header">
+                <span class="pane-title"><i class="fa-solid fa-eye"></i> PREVIEW</span>
+                <span class="preview-tag">Live Render</span>
+            </div>
+            <article id="markdown-preview" class="markdown-body"></article>
+        </section>
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer class="status-bar">
+        <div class="stats-group">
+            <span id="word-count"><i class="fa-solid fa-align-left"></i> 0 words</span>
+            <span id="char-count"><i class="fa-solid fa-keyboard"></i> 0 characters</span>
+            <span id="read-time"><i class="fa-regular fa-clock"></i> 0 min read</span>
+        </div>
+        <div class="shortcuts-hint">
+            <span><strong>Tab</strong> to indent</span>
+            <span>•</span>
+            <span><strong>Ctrl+B</strong> Bold</span>
+            <span>•</span>
+            <span><strong>Ctrl+I</strong> Italic</span>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal for Clearing Content -->
+    <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h2 id="modal-title">Clear Document?</h2>
+            <p>This will permanently erase all Markdown content in your editor. This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancel-clear" class="action-btn secondary">Cancel</button>
+                <button id="confirm-clear" class="action-btn danger-solid">Yes, Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <!-- Marked.js & DOMPurify via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.9/dist/purify.min.js"></script>
+    <!-- Application Logic -->
     <script src="script.js"></script>
 </body>
 </html>
