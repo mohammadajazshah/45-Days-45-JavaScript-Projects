@@ -1,13 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drawing App - Js Project | TechGuy 360</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drawing App - Js Project | TechGuy 360</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
-    <script src="script.js"></script>
+  <div class="app-container">
+    <!-- Top Header / Toolbar -->
+    <header class="toolbar">
+      <div class="brand">
+        <i class="fa-solid fa-palette"></i>
+        <span>CanvasStudio</span>
+      </div>
+
+      <!-- Tools Group -->
+      <div class="tool-group" role="group" aria-label="Drawing Tools">
+        <button id="brushTool" class="tool-btn active" title="Brush (B)" data-tool="brush">
+          <i class="fa-solid fa-paintbrush"></i>
+          <span>Brush</span>
+        </button>
+        <button id="eraserTool" class="tool-btn" title="Eraser (E)" data-tool="eraser">
+          <i class="fa-solid fa-eraser"></i>
+          <span>Eraser</span>
+        </button>
+      </div>
+
+      <!-- Color Controls -->
+      <div class="tool-group color-controls" role="group" aria-label="Color Selection">
+        <div class="swatches" id="colorSwatches">
+          <button class="swatch active" style="background-color: #1e293b;" data-color="#1e293b" title="Charcoal"></button>
+          <button class="swatch" style="background-color: #4f46e5;" data-color="#4f46e5" title="Royal Indigo"></button>
+          <button class="swatch" style="background-color: #f43f5e;" data-color="#f43f5e" title="Coral Rose"></button>
+          <button class="swatch" style="background-color: #f59e0b;" data-color="#f59e0b" title="Amber Gold"></button>
+          <button class="swatch" style="background-color: #0ea5e9;" data-color="#0ea5e9" title="Sky Blue"></button>
+          <button class="swatch" style="background-color: #8b5cf6;" data-color="#8b5cf6" title="Electric Violet"></button>
+        </div>
+        <label class="color-picker-wrapper" title="Custom Color">
+          <i class="fa-solid fa-eye-dropper"></i>
+          <input type="color" id="colorPicker" value="#1e293b" />
+        </label>
+      </div>
+
+      <!-- Brush Size Control -->
+      <div class="tool-group size-control">
+        <label for="brushSize" title="Brush Thickness">
+          <i class="fa-solid fa-circle-dot"></i>
+        </label>
+        <input type="range" id="brushSize" min="1" max="50" value="6" />
+        <span id="sizeValue" class="badge">6px</span>
+      </div>
+
+      <!-- History & Canvas Actions -->
+      <div class="tool-group action-controls">
+        <button id="undoBtn" class="icon-btn" title="Undo (Ctrl+Z)" disabled>
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+        <button id="redoBtn" class="icon-btn" title="Redo (Ctrl+Y)" disabled>
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+        <button id="clearBtn" class="icon-btn danger" title="Clear Canvas">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+        <button id="downloadBtn" class="primary-btn" title="Download PNG">
+          <i class="fa-solid fa-download"></i>
+          <span>Export PNG</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Canvas Area -->
+    <main class="canvas-workspace" id="canvasWrapper">
+      <canvas id="drawingCanvas"></canvas>
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer class="status-bar">
+      <div class="status-item">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <span>Tool: <strong id="statusTool">Brush</strong></span>
+      </div>
+      <div class="status-item">
+        <i class="fa-solid fa-ruler-horizontal"></i>
+        <span>Size: <strong id="statusSize">6px</strong></span>
+      </div>
+      <div class="status-item">
+        <i class="fa-solid fa-droplet"></i>
+        <span>Color: <strong id="statusColor">#1E293B</strong></span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
