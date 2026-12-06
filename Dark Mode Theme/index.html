@@ -1,11 +1,135 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dark/Light Mode - JavaScript Project | Tech Guy 360</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThemeSwitch - Light & Dark Mode - JavaScript Project | Tech Guy 360</title>
+  <!-- Font Awesome 6 Free CDN -->
+  <link
+    rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="brand">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>ChromaUI</span>
+      </a>
+
+      <div class="nav-controls">
+        <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <i id="theme-icon" class="fa-solid fa-sun"></i>
+            </span>
+          </span>
+          <span id="theme-label" class="toggle-text">Light Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- Hero / Status Banner -->
+    <section class="hero-card">
+      <div class="status-badge">
+        <i id="status-icon" class="fa-solid fa-sun"></i>
+        <span id="status-text">Active Theme: Daylight Warmth</span>
+      </div>
+
+      <h1>Adaptive Interface & Theme Management</h1>
+      <p class="subtitle">
+        Switch effortlessly between a warm daylight palette and a low-glare midnight
+        indigo workspace. Preferences are saved automatically to your browser.
+      </p>
+
+      <div class="quick-actions">
+        <button id="light-mode-btn" class="btn btn-mode" data-set-theme="light">
+          <i class="fa-solid fa-sun"></i> Light Mode
+        </button>
+        <button id="dark-mode-btn" class="btn btn-mode" data-set-theme="dark">
+          <i class="fa-solid fa-moon"></i> Dark Mode
+        </button>
+        <button id="reset-storage-btn" class="btn btn-outline">
+          <i class="fa-solid fa-rotate-left"></i> Reset Preference
+        </button>
+      </div>
+    </section>
+
+    <!-- Feature Showcase Grid -->
+    <section class="features-grid" aria-label="Theme capabilities">
+      <article class="card">
+        <div class="card-icon">
+          <i class="fa-solid fa-palette"></i>
+        </div>
+        <h2>CSS Custom Properties</h2>
+        <p>
+          Centralized design tokens update surfaces, borders, shadows, and typography
+          across every component instantaneously.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">
+          <i class="fa-solid fa-hard-drive"></i>
+        </div>
+        <h2>Local Storage Persistence</h2>
+        <p>
+          Your chosen appearance is stored locally in the browser and restored before
+          the page renders on subsequent visits.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <h2>System Preference Sync</h2>
+        <p>
+          Uses the <code>matchMedia()</code> API to detect your OS color scheme
+          automatically when no manual override is active.
+        </p>
+      </article>
+    </section>
+
+    <!-- Live Diagnostics Panel -->
+    <section class="diagnostics-card">
+      <div class="diagnostics-header">
+        <h2><i class="fa-solid fa-sliders"></i> Live Theme State</h2>
+        <span id="storage-pill" class="pill">Source: System Default</span>
+      </div>
+      <div class="diagnostics-grid">
+        <div class="stat-box">
+          <span class="stat-label">Current Mode</span>
+          <strong id="diag-mode" class="stat-value">Light</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">OS Preference</span>
+          <strong id="diag-os" class="stat-value">Detecting...</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Saved in Storage</span>
+          <strong id="diag-storage" class="stat-value">None</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Visual Feedback Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <i id="toast-icon" class="fa-solid fa-circle-info"></i>
+    <span id="toast-message">Theme updated</span>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Design & Built by TechGuy 360 <i class="fa-solid fa-bolt"></i></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
