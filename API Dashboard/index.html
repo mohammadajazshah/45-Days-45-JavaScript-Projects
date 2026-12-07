@@ -1,13 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>API Dashboard - Js Project | TechGuy 360</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseAPI — Real-Time Data Visualization Dashboard</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
-    <script src="script.js"></script>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <i class="fa-solid fa-chart-line brand-icon"></i>
+          <span>Pulse<strong>API</strong></span>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Close Sidebar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-item active" data-view="all">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Overview</span>
+        </a>
+        <a href="#analytics" class="nav-item" data-view="charts">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Analytics</span>
+        </a>
+        <a href="#explorer" class="nav-item" data-view="table">
+          <i class="fa-solid fa-table-list"></i>
+          <span>Data Explorer</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-status-card">
+          <div class="status-header">
+            <span class="status-dot" id="apiStatusDot"></span>
+            <span id="apiStatusText">Connecting...</span>
+          </div>
+          <p class="endpoint-label">Source: CoinGecko REST API v3</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-toggle" id="openSidebarBtn" aria-label="Open Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Market Intelligence Dashboard</h1>
+            <p class="subtitle">
+              <i class="fa-regular fa-clock"></i>
+              Last updated: <span id="lastUpdated">Never</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="select-wrapper">
+            <i class="fa-solid fa-coins"></i>
+            <select id="currencySelect" aria-label="Select Currency">
+              <option value="usd">USD ($)</option>
+              <option value="eur">EUR (€)</option>
+              <option value="inr">INR (₹)</option>
+            </select>
+          </div>
+
+          <button class="btn btn-secondary" id="themeToggleBtn" title="Toggle Dark/Light Theme">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+            <span class="hide-mobile">Theme</span>
+          </button>
+
+          <button class="btn btn-primary" id="refreshBtn">
+            <i class="fa-solid fa-arrows-rotate" id="refreshIcon"></i>
+            <span>Refresh Data</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Error Alert Banner -->
+      <div class="alert-banner hidden" id="errorBanner" role="alert">
+        <div class="alert-content">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span id="errorMessage">Unable to reach API endpoint.</span>
+        </div>
+        <button class="btn btn-sm" id="retryBtn">
+          <i class="fa-solid fa-rotate-right"></i> Retry
+        </button>
+      </div>
+
+      <!-- Loading Overlay / Bar -->
+      <div class="loading-bar hidden" id="loadingBar">
+        <div class="loading-progress"></div>
+      </div>
+
+      <!-- Dashboard Content -->
+      <main class="dashboard-content">
+        <!-- KPI Summary Cards -->
+        <section class="kpi-grid" id="overview" aria-label="Key Performance Metrics">
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Total Market Cap (Top 25)</span>
+              <div class="kpi-icon blue">
+                <i class="fa-solid fa-sack-dollar"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiMarketCap">—</div>
+            <div class="kpi-meta" id="kpiMarketCapMeta">
+              <i class="fa-solid fa-database"></i> Aggregated from live feed
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">24h Trading Volume</span>
+              <div class="kpi-icon purple">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiVolume">—</div>
+            <div class="kpi-meta">
+              <i class="fa-solid fa-bolt"></i> Global 24h liquidity
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Top 24h Gainer</span>
+              <div class="kpi-icon green">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiTopGainer">—</div>
+            <div class="kpi-meta positive" id="kpiTopGainerChange">—</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Average 24h Change</span>
+              <div class="kpi-icon amber">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiAvgChange">—</div>
+            <div class="kpi-meta" id="kpiAssetCount">Tracking 0 assets</div>
+          </article>
+        </section>
+
+        <!-- Data Visualization Section -->
+        <section class="charts-grid" id="analytics" aria-label="Data Visualizations">
+          <article class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h2>Market Cap Comparison (Top 8)</h2>
+                <p class="card-subtitle">Valuation distribution across leading assets</p>
+              </div>
+              <span class="badge"><i class="fa-solid fa-chart-column"></i> Bar Chart</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="marketCapChart"></canvas>
+            </div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h2>24h Performance Volatility</h2>
+                <p class="card-subtitle">Percentage price shift over the last 24 hours</p>
+              </div>
+              <span class="badge"><i class="fa-solid fa-wave-square"></i> Trend Line</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="priceChangeChart"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <!-- Data Table Section -->
+        <section class="card table-section" id="explorer" aria-label="API Data Records">
+          <div class="table-toolbar">
+            <div class="toolbar-title">
+              <h2>Live Asset Records</h2>
+              <span class="record-pill" id="recordCountBadge">0 records</span>
+            </div>
+
+            <div class="toolbar-controls">
+              <!-- Search Input -->
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search by name or symbol..." aria-label="Search assets"/>
+                <button class="clear-search hidden" id="clearSearchBtn" aria-label="Clear search">
+                  <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+              </div>
+
+              <!-- Trend Filter -->
+              <div class="select-wrapper">
+                <i class="fa-solid fa-filter"></i>
+                <select id="trendFilter" aria-label="Filter by trend">
+                  <option value="all">All Assets</option>
+                  <option value="gainers">Gainers (+24h)</option>
+                  <option value="losers">Losers (-24h)</option>
+                </select>
+              </div>
+
+              <!-- Sort Dropdown -->
+              <div class="select-wrapper">
+                <i class="fa-solid fa-arrow-up-wide-short"></i>
+                <select id="sortSelect" aria-label="Sort records">
+                  <option value="market_cap_rank-asc">Rank (1 → 25)</option>
+                  <option value="current_price-desc">Price (High → Low)</option>
+                  <option value="current_price-asc">Price (Low → High)</option>
+                  <option value="price_change_percentage_24h-desc">24h Change (Best)</option>
+                  <option value="price_change_percentage_24h-asc">24h Change (Worst)</option>
+                  <option value="total_volume-desc">Volume (Highest)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-sort="market_cap_rank" class="sortable">
+                    # <i class="fa-solid fa-sort"></i>
+                  </th>
+                  <th data-sort="name" class="sortable">
+                    Asset <i class="fa-solid fa-sort"></i>
+                  </th>
+                  <th data-sort="current_price" class="sortable text-right">
+                    Price <i class="fa-solid fa-sort"></i>
+                  </th>
+                  <th data-sort="price_change_percentage_24h" class="sortable text-right">
+                    24h Change <i class="fa-solid fa-sort"></i>
+                  </th>
+                  <th data-sort="market_cap" class="sortable text-right">
+                    Market Cap <i class="fa-solid fa-sort"></i>
+                  </th>
+                  <th data-sort="total_volume" class="sortable text-right">
+                    Volume (24h) <i class="fa-solid fa-sort"></i>
+                  </th>
+                  <th class="text-right">API Sync</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state hidden" id="emptyState">
+            <i class="fa-solid fa-folder-open"></i>
+            <h3>No matching records found</h3>
+            <p>Try adjusting your search query or filter settings.</p>
+            <button class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Data synchronized</span>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
