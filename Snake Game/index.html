@@ -1,11 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake Game - Js Project | TechGuy 360</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Game - Js Project | TechGuy 360</title>
+  <link
+    rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
+  <main class="arcade-shell">
+    <header class="game-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <i class="fa-solid fa-staff-snake"></i>
+        </span>
+        <div>
+          <h1>SNAKE ARCADE</h1>
+          <p class="subtitle">Collect food, speed up, avoid walls & yourself</p>
+        </div>
+      </div>
+
+      <div class="scoreboard" aria-live="polite">
+        <div class="stat-card">
+          <span class="stat-label"><i class="fa-solid fa-star"></i> Score</span>
+          <span id="current-score" class="stat-value">0</span>
+        </div>
+        <div class="stat-card high-score">
+          <span class="stat-label"><i class="fa-solid fa-trophy"></i> Best</span>
+          <span id="high-score" class="stat-value">0</span>
+        </div>
+        <div class="stat-card speed-card">
+          <span class="stat-label"><i class="fa-solid fa-bolt"></i> Speed</span>
+          <span id="speed-level" class="stat-value">1.0x</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls-bar" aria-label="Game controls">
+      <button id="start-btn" class="btn btn-primary" type="button">
+        <i class="fa-solid fa-play"></i>
+        <span>Start</span>
+      </button>
+      <button id="pause-btn" class="btn btn-secondary" type="button" disabled>
+        <i class="fa-solid fa-pause"></i>
+        <span>Pause</span>
+      </button>
+      <button id="restart-btn" class="btn btn-ghost" type="button">
+        <i class="fa-solid fa-rotate-right"></i>
+        <span>Restart</span>
+      </button>
+    </section>
+
+    <section class="board-wrapper" aria-label="Game board">
+      <canvas id="game-canvas" width="480" height="480"></canvas>
+
+      <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <div class="overlay-card">
+          <div id="overlay-badge" class="overlay-badge">
+            <i class="fa-solid fa-gamepad"></i>
+          </div>
+          <h2 id="overlay-title">Ready to Play?</h2>
+          <p id="overlay-message">
+            Use <strong>Arrow Keys</strong> (or <strong>WASD</strong>) to steer. Press <strong>Space</strong> to pause.
+          </p>
+          <p id="final-score-line" class="final-score hidden">
+            Final Score: <strong id="final-score-value">0</strong>
+            <span id="new-best-pill" class="new-best-pill hidden">
+              <i class="fa-solid fa-crown"></i> New High Score!
+            </span>
+          </p>
+          <button id="overlay-action-btn" class="btn btn-primary btn-lg" type="button">
+            <i class="fa-solid fa-play"></i>
+            <span>Start Game</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="touch-pad" aria-label="Directional pad for mobile and touch devices">
+      <button class="dpad-btn dpad-up" data-dir="UP" type="button" aria-label="Move Up">
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
+      <button class="dpad-btn dpad-left" data-dir="LEFT" type="button" aria-label="Move Left">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <div class="dpad-center" aria-hidden="true">
+        <i class="fa-solid fa-crosshairs"></i>
+      </div>
+      <button class="dpad-btn dpad-right" data-dir="RIGHT" type="button" aria-label="Move Right">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <button class="dpad-btn dpad-down" data-dir="DOWN" type="button" aria-label="Move Down">
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </section>
+
+    <footer class="key-hints">
+      <span><i class="fa-solid fa-arrow-up-down"></i> Arrow Keys / WASD to move</span>
+      <span><i class="fa-solid fa-keyboard"></i> Space to pause/resume</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
