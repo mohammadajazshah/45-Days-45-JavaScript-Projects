@@ -1,23 +1,143 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Countries API - JavaScript | TechGuy 360</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Explorer — World Countries Directory</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <nav>
-        <h2 class="header">Explore <span>Countries</span></h2>
-        <p class="toggleBtn"><i class="fa-solid fa-moon"></i> Dark Mode</p>
-    </nav>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <a href="#" id="logo-btn" class="brand" aria-label="Reset and return to home">
+        <i class="fa-solid fa-earth-americas brand-icon"></i>
+        <span>Atlas Explorer</span>
+      </a>
+      
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
+        <i class="fa-regular fa-moon" id="theme-icon"></i>
+        <span id="theme-text">Dark Mode</span>
+      </button>
+    </div>
+  </header>
 
-    <main>
-        <div class="countries-container"></div>
+  <!-- Main Content -->
+  <main class="container main-wrapper">
+    
+    <!-- Home / Directory View -->
+    <section id="directory-view" class="view-section">
+      <!-- Controls Bar -->
+      <div class="controls-bar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input 
+            type="text" 
+            id="search-input" 
+            placeholder="Search for a country by name or capital..." 
+            aria-label="Search for a country"
+          />
+          <button id="clear-search" class="clear-btn hidden" aria-label="Clear search">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
 
-    </main>
+        <div class="filter-group">
+          <div class="select-wrapper">
+            <i class="fa-solid fa-globe select-icon"></i>
+            <select id="region-filter" aria-label="Filter by Region">
+              <option value="all">All Regions</option>
+              <option value="Africa">Africa</option>
+              <option value="Americas">Americas</option>
+              <option value="Asia">Asia</option>
+              <option value="Europe">Europe</option>
+              <option value="Oceania">Oceania</option>
+            </select>
+            <i class="fa-solid fa-chevron-down chevron-icon"></i>
+          </div>
 
-    <script src="script.js" defer></script>
+          <div class="select-wrapper">
+            <i class="fa-solid fa-arrow-down-a-z select-icon"></i>
+            <select id="sort-select" aria-label="Sort Countries">
+              <option value="name-asc">Name (A – Z)</option>
+              <option value="name-desc">Name (Z – A)</option>
+              <option value="pop-desc">Population (High – Low)</option>
+              <option value="pop-asc">Population (Low – High)</option>
+            </select>
+            <i class="fa-solid fa-chevron-down chevron-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Meta Bar -->
+      <div class="results-meta" id="results-meta">
+        <span id="country-count">Loading countries...</span>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loader" class="state-container">
+        <i class="fa-solid fa-compass fa-spin loader-icon"></i>
+        <p>Exploring the globe...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="error-state" class="state-container hidden">
+        <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+        <h2>Unable to load country data</h2>
+        <p id="error-message">Please check your internet connection and try again.</p>
+        <button id="retry-btn" class="primary-btn">
+          <i class="fa-solid fa-rotate-right"></i> Retry Connection
+        </button>
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="state-container hidden">
+        <i class="fa-solid fa-map-location-dot empty-icon"></i>
+        <h2>No matching countries found</h2>
+        <p>Try adjusting your search query or clearing the region filter.</p>
+        <button id="reset-filters-btn" class="primary-btn">
+          <i class="fa-solid fa-filter-circle-xmark"></i> Reset Filters
+        </button>
+      </div>
+
+      <!-- Countries Grid -->
+      <div id="countries-grid" class="countries-grid"></div>
+    </section>
+
+    <!-- Country Detail View -->
+    <section id="detail-view" class="view-section hidden" aria-live="polite">
+      <div class="detail-nav">
+        <button id="back-btn" class="back-btn">
+          <i class="fa-solid fa-arrow-left"></i> Back to All Countries
+        </button>
+      </div>
+
+      <div id="detail-content" class="detail-container">
+        <!-- Dynamically injected detail layout -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>Powered by <a href="https://restcountries.com/" target="_blank" rel="noopener noreferrer">REST Countries API</a></p>
+      <p><i class="fa-solid fa-compass"></i> Atlas Explorer</p>
+    </div>
+  </footer>
+
+  <!-- App Logic -->
+  <script src="script.js"></script>
 </body>
 </html>
